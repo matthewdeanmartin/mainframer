@@ -30,8 +30,8 @@ dependencies = [
 
 [project.urls]
 Repository = "https://github.com/matthewdeanmartin/mainframer"
-Homepage = "https://github.com/matthewdeanmartin/mainframer"
-Documentation = "https://matthewdeanmartin.github.io/mainframer/mainframer/index.html"
+Homepage = "https://matthewdeanmartin.github.io/mainframer/"
+Documentation = "https://github.com/matthewdeanmartin/mainframer#readme"
 "Bug Tracker" = "https://github.com/matthewdeanmartin/mainframer/issues"
 "Change Log" = "https://github.com/matthewdeanmartin/mainframer/blob/main/CHANGELOG.md"
 
