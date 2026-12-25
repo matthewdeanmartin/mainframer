@@ -248,3 +248,15 @@ skips = [
     "B607", # start_process_with_partial_path (7z on global path)
 ]
 
+# kaclm drives the release workflows: prepare_release.yml, then the draft release.
+[tool.changelogmanager.versioning]
+scheme = "semver"
+
+[tool.changelogmanager.validation]
+enforce_preamble = true
+format = "auto"
+
+[[tool.changelogmanager.components]]
+name = "default"
+changelog = "CHANGELOG.md"
+version_files = ["pyproject.toml", "mainframer/__about__.py"]
