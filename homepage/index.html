@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mainframer | GnuCOBOL environment and build CLI</title>
+    <meta
+      name="description"
+      content="Configure a GnuCOBOL project with mainframer.toml. Explore the Python CLI for compiling COBOL sources, building a binary, running tests and managing packages."
+    />
+    <link rel="canonical" href="https://matthewdeanmartin.github.io/mainframer/" />
+    <link rel="icon" href="mark.svg" />
+    <link rel="sitemap" type="application/xml" href="sitemap.xml" />
+    <meta property="og:title" content="Mainframer | GnuCOBOL environment and build CLI" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://matthewdeanmartin.github.io/mainframer/" />
+    <meta
+      property="og:description"
+      content="Configure a GnuCOBOL project with mainframer.toml. Explore the Python CLI for compiling COBOL sources, building a binary, running tests and managing packages."
+    />
+    <meta property="og:image" content="https://matthewdeanmartin.github.io/mainframer/preview.png" />
+    <meta property="og:image:alt" content="Mainframer | GnuCOBOL environment and build CLI" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "mainframer",
+        "url": "https://matthewdeanmartin.github.io/mainframer/",
+        "description": "Configure a GnuCOBOL project with mainframer.toml. Explore the Python CLI for compiling COBOL sources, building a binary, running tests and managing packages.",
+        "programmingLanguage": "Python",
+        "codeRepository": "https://github.com/matthewdeanmartin/mainframer",
+        "sameAs": "https://pypi.org/project/mainframer/",
+        "author": { "@type": "Person", "name": "Matthew Dean Martin" }
+      }
+    </script>
+    <link rel="stylesheet" href="homepage.css" />
+    <script>
+      const root = document.documentElement;
+      try {
+        for (const key of ["theme", "mode"])
+          root.dataset[key] = localStorage.getItem("mainframer:" + key) || "";
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <strong
+        ><svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 40 40"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 5h32v24H4z M10 12l6 5-6 5m11 0h8M20 29v6m-8 0h16" /></svg
+        >mainframer</strong
+      >
+      <nav aria-label="Project">
+        <a href="https://github.com/matthewdeanmartin/mainframer#readme">README</a
+        ><a href="https://github.com/matthewdeanmartin/mainframer">GitHub</a>
+      </nav>
+      <div hidden id="display">
+        <label
+          >Theme
+          <select id="theme">
+            <option value="default">Amber</option>
+            <option value="alt">Ice</option>
+          </select></label
+        >
+        <div role="radiogroup" aria-label="Color mode" class="modes">
+          <label title="Follow browser preference"
+            ><input type="radio" name="mode" value="auto" aria-label="Browser preference" /><span
+              ><svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+              >
+                <path d="M3 4h18v13H3zM12 17v4m-5 0h10" /></svg
+              >Browser</span
+            ></label
+          ><label title="Use light colors"
+            ><input type="radio" name="mode" value="light" aria-label="Light" /><span
+              ><svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+              >
+                <path
+                  d="M12 7a5 5 0 1 0 .01 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
+                /></svg
+              >Light</span
+            ></label
+          ><label title="Use dark colors"
+            ><input type="radio" name="mode" value="dark" aria-label="Dark" /><span
+              ><svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+              >
+                <path d="M21 14A9 9 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z" /></svg
+              >Dark</span
+            ></label
+          >
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section>
+        <small>MAINFRAMER &nbsp; / &nbsp; GnuCOBOL tools</small>
+        <h1>Build COBOL<br />from <em>one config file.</em></h1>
+        <div class="split">
+          <p>
+            Put your compiler, source folders and binary name in <code>mainframer.toml</code>. Use the
+            Python CLI to take a project from COBOL source to a running program.
+          </p>
+          <pre><code>src/*.cob  →  out/*.o  →  ledger</code></pre>
+        </div>
+      </section>
+      <div class="split">
+        <figure>
+          <figcaption>01 &nbsp; / &nbsp; mainframer.toml</figcaption>
+          <pre><code>[compiler]
+compiler = "cobc"
+src_dir = "src"
+copybook_dir = "copybooks"
+objects_dir = "out"
+main_src = "main.cob"
+bin = "ledger"</code></pre>
+        </figure>
+        <div>
+          <h2>Set up the build</h2>
+          <p>
+            Use a checkout with Python 3.11 or later and GnuCOBOL’s <code>cobc</code> on your PATH. Adapt
+            the example to match your project. The copybook folder is relative to the source directory.
+          </p>
+          <pre><code>uv run mainframer build --help</code></pre>
+        </div>
+      </div>
+      <section>
+        <h2>Build in stages</h2>
+        <details>
+          <summary>mainframer build compile_objects</summary>
+          <p>Compile .cob files from the source tree into object files.</p>
+        </details>
+        <details>
+          <summary>mainframer build build_binary</summary>
+          <p>Link the program using the configured main source and objects.</p>
+        </details>
+        <details>
+          <summary>mainframer build run</summary>
+          <p>Start the configured binary from the project directory.</p>
+        </details>
+        <details>
+          <summary>mainframer build test</summary>
+          <p>Build and run the test program.</p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <a href="https://pypi.org/project/mainframer/">PyPI</a
+      ><a href="https://github.com/matthewdeanmartin/mainframer/tree/main/mainframer">Source files</a
+      ><a href="https://github.com/matthewdeanmartin/mainframer">GitHub</a
+      ><a href="sitemap.xml">Sitemap</a>
+    </footer>
+    <script>
+      for (const input of document.querySelectorAll("#display select, #display input")) {
+        const key = input.name || input.id;
+        if (key === "mode") input.checked = input.value === (root.dataset.mode || "auto");
+        else if (root.dataset[key]) input.value = root.dataset[key];
+        input.onchange = () => {
+          root.dataset[key] = input.value;
+          try {
+            localStorage.setItem("mainframer:" + key, input.value);
+          } catch {}
+        };
+      }
+      document.getElementById("display").hidden = false;
+    </script>
+  </body>
+</html>
